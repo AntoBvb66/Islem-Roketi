@@ -42,6 +42,7 @@ canvas { display: block; pointer-events: none; }
   color: #7a4fd0; font-size: 1.7rem; box-shadow: 0 .2rem .5rem rgba(61, 33, 112, .22); transition: transform .1s; }
 .yuvarlak:active { transform: scale(.9); }
 #kose { position: absolute; z-index: 5; display: flex; right: calc(.7rem + var(--sag)); top: calc(.6rem + var(--ust)); }
+html:not(.yatay) #btnEv:not([hidden]) ~ #btnSes { display: none; } /* dik ekranda oynarken üç düğme sığmaz, ses molada */
 .ana-dugme { display: flex; align-items: center; justify-content: center; width: 100%; height: 3.9rem; border-radius: 1.95rem; background: #e0287d; color: #fff; font-size: 1.9rem; font-weight: 800; line-height: 1;
   box-shadow: 0 .35rem 0 #a9145a; transition: transform .08s, box-shadow .08s; }
 .ana-dugme span, .ikincil span { padding-top: .14em; }
@@ -108,6 +109,7 @@ h2 { font-size: 1.3rem; font-weight: 700; line-height: 1.1; text-align: center; 
 .hud { position: absolute; left: .7rem; top: .6rem; display: flex; }
 .hud .cip + .cip { margin-left: .5rem; }
 #kalpler { padding: 0 .75rem; }
+html:not(.yatay) .hud .cip { padding: 0 .5rem; font-size: 1.4rem; } html:not(.yatay) .hud .cip + .cip { margin-left: .35rem; } html:not(.yatay) .hud svg { width: 1.6rem; height: 1.6rem; } /* 5 haneli yıldız da düğmelere değmez */
 #kalpler svg { color: #ff4f8f; margin: 0 .07rem; transition: transform .3s, color .3s; }
 #kalpler svg.bos { color: #dccff0; transform: scale(.82); }
 #kalpler svg.gitti { animation: kalpGit .5s; }
@@ -166,7 +168,7 @@ h2 { font-size: 1.3rem; font-weight: 700; line-height: 1.1; text-align: center; 
 /* ----- Garaj ve gezegenler ----- */
 .ustCubuk { position: absolute; left: .7rem; top: .6rem; display: flex; align-items: center; }
 .ustCubuk .yuvarlak { margin-left: 0; }
-.ustCubuk .cip { margin-left: .5rem; } #btnOkuKapat[hidden] + .cip { margin-left: 0; }
+.ustCubuk .cip { margin-left: .5rem; }
 .sayfaAdi { position: absolute; left: 0; right: 0; top: 4.3rem; font-size: 2.5rem; }
 #yerGaraj { position: absolute; left: 0; right: 0; top: 7.2rem; bottom: 21.1rem; }
 #raflik { position: absolute; left: 50%; bottom: .9rem; width: 21.1rem; margin-left: -10.55rem; height: 19.8rem; padding: .7rem .8rem; }
@@ -249,7 +251,7 @@ h2 { font-size: 1.3rem; font-weight: 700; line-height: 1.1; text-align: center; 
 .soruda #okuMetin { font-size: 1.95rem; } .sozlu.soruda #okuMetin { font-size: 1.6rem; }
 .sik .okuYer.ortala { padding-top: .4rem; } .sik .okuma { padding-top: 1.1rem; } .sik #okuResim { display: none; }
 /* yatay: düğmeler iki yana dizilir, kart bütün yüksekliği kullanır */
-.yatay #e-okuma .ustCubuk { flex-direction: column; align-items: flex-start; } .yatay #e-okuma .ustCubuk .cip { margin: .5rem 0 0; } .yatay #btnOkuKapat[hidden] + .cip { margin-top: 0; }
+.yatay #e-okuma .ustCubuk { flex-direction: column; align-items: flex-start; } .yatay #e-okuma .ustCubuk .cip { margin: .5rem 0 0; }
 .yatay[data-ekran="okuma"] #kose { flex-direction: column; } .yatay[data-ekran="okuma"] #kose .yuvarlak { margin: 0 0 .5rem; }
 .yatay .okuYer.ortala { top: .4rem; padding-top: 0; }
 .yatay #e-okuma .cip { padding: 0 .75rem 0 .55rem; }
@@ -308,6 +310,7 @@ h2 { font-size: 1.3rem; font-weight: 700; line-height: 1.1; text-align: center; 
   <symbol id="s-mola" viewBox="0 0 24 24"><path d="M8.3 6v12M15.7 6v12" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/></symbol>
   <symbol id="s-geri" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.500 6.500" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="s-tam" viewBox="0 0 24 24"><path d="M4.500 9V4.500H9M15 4.500h4.500V9M19.500 15v4.500H15M9 19.500H4.500V15" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="s-ev" viewBox="0 0 24 24"><path d="M12 3.400L2.800 11.400h2.700v8.200h4.600v-5.400h3.800v5.400h4.600v-8.200h2.700z" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/></symbol>
   <symbol id="s-cikis" viewBox="0 0 24 24"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round"/></symbol>
   <symbol id="s-tamam" viewBox="0 0 24 24"><path d="M4.500 12.800l5 5L19.500 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="s-oynat" viewBox="0 0 24 24"><path d="M7.500 5.200v13.600L18.600 12z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
@@ -408,7 +411,7 @@ h2 { font-size: 1.3rem; font-weight: 700; line-height: 1.1; text-align: center; 
 
 <!-- Okuma kartı -->
 <section id="e-okuma" class="ekran">
-  <div class="ustCubuk"><button id="btnOkuKapat" class="yuvarlak" aria-label="Kitaplığa dön"><svg><use href="#s-geri"/></svg></button><div class="cip yildizCip"><svg><use href="#s-yildiz"/></svg><b class="yildizSayi">0</b></div></div>
+  <div class="ustCubuk"><button id="btnOkuKapat" class="yuvarlak" aria-label="Kitaplığa dön"><svg><use href="#s-geri"/></svg></button><button id="btnOkuAna" class="yuvarlak" aria-label="Ana sayfaya dön"><svg><use href="#s-ev"/></svg></button><div class="cip yildizCip"><svg><use href="#s-yildiz"/></svg><b class="yildizSayi">0</b></div></div>
   <div class="ortala okuYer"><div class="kart okuma">
     <canvas id="okuResim"></canvas>
     <div class="okuYazi">
@@ -450,6 +453,7 @@ h2 { font-size: 1.3rem; font-weight: 700; line-height: 1.1; text-align: center; 
 <!-- Sağ üst köşe -->
 <div id="kose">
   <button id="btnMola" class="yuvarlak" aria-label="Mola"><svg><use href="#s-mola"/></svg></button>
+  <button id="btnEv" class="yuvarlak" aria-label="Ana sayfaya dön"><svg><use href="#s-ev"/></svg></button>
   <button id="btnMuzik" class="yuvarlak" aria-label="Müziği aç veya kapat"><svg><use href="#s-nota"/></svg></button>
   <button id="btnTam" class="yuvarlak" aria-label="Tam ekran"><svg><use href="#s-tam"/></svg></button>
   <button id="btnSes" class="yuvarlak" aria-label="Sesi aç veya kapat"><svg><use href="#s-ses"/></svg></button>
@@ -1647,8 +1651,8 @@ function ekranAc(ad) {
   arka = null; parcalar = []; ucanlar = []; yazilar = []; mermi = null;
   domCiz(); yerlesim();
 }
-function koseYaz() { // sağ üst düğmeler: oynarken mola, molada ve öbür ekranlarda müzik
-  $('btnMola').hidden = ekran !== 'oyun' || molada; $('btnMuzik').hidden = ekran === 'oyun' && !molada;
+function koseYaz() { // sağ üst düğmeler: oynarken mola ve ev (dik ekranda ses gizlenir, stil.css), molada ve öbür ekranlarda müzik
+  $('btnMola').hidden = $('btnEv').hidden = ekran !== 'oyun' || molada; $('btnMuzik').hidden = ekran === 'oyun' && !molada;
   $('btnCikis').hidden = !(KAPANIR && ekran === 'ana'); $('btnMolaCik').hidden = !KAPANIR;
   $('btnTam').hidden = APK || PC || !kok.requestFullscreen || ekran === 'oyun';
 }
@@ -1941,7 +1945,7 @@ function okumaYaz() { // aşama 0: metin | 1: soru | 2: bildi
   var o = okuma, m = $('okuMetin'), s = hepsi('.secenek'), d = $('btnOkudum'), n = $('okuNot'), z = $('okuNokta'), i; if (!o) return;
   function satir(sinif, metin, etiket) { var e = document.createElement('div'); e.className = sinif; if (etiket) { var b = document.createElement('b'); b.textContent = etiket; e.appendChild(b); e.appendChild(document.createTextNode(' ')); } kelimeYaz(e, metin); m.appendChild(e); }
   $('okuBaslik').textContent = o.baslik; $('okuSoru').hidden = !o.asama; $('e-okuma').classList.toggle('soruda', !!o.asama); $('e-okuma').classList.toggle('sozlu', !!o.soz);
-  tuval($('okuResim'), yatay ? 11 : 7.6, yatay ? 12 : 6.8, o.ciz); $('btnOkuKapat').hidden = !o.kitap;
+  tuval($('okuResim'), yatay ? 11 : 7.6, yatay ? 12 : 6.8, o.ciz); $('btnOkuKapat').hidden = !o.kitap; $('btnOkuAna').hidden = !!o.kitap;
   m.textContent = '';
   if (o.soz) { satir('soz', o.soz); satir('', o.anlam, 'Anlamı'); if (o.ornek) satir('', o.ornek, 'Örnek'); } else o.sayfa[o.s].split('|').forEach(function (c) { satir('', c); });
   var p = $('okuSoru').querySelector('p'); p.className = o.asama === 2 ? 'sevinc' : ''; // bilince sorunun yerine sevinç yazısı gelir
@@ -2203,6 +2207,8 @@ dugme($('btnSozler'), function () { okumaAc(siradakiKart('soz')); }); dugme($('b
 hepsi('.secenek').forEach(function (b) { b.addEventListener('click', function () { okuSec(b); }); });
 dugme($('btnGaraj'), garajAc); dugme($('btnGezegen'), function () { ekranAc('gezegenler'); });
 ['btnBitAna', 'btnKutAna', 'btnMolaAna'].forEach(function (i) { dugme($(i), function () { ekranAc('ana'); }); });
+dugme($('btnEv'), function () { if (kayit.yolcular.length < GEZEGEN_ADIM) ekranAc('ana'); }); // gezegene inerken beklenir, kutlamada "Ana sayfa" var
+dugme($('btnOkuAna'), function () { okuma = null; ekranAc('ana'); });
 dugme($('btnMola'), duraklat); dugme($('btnSur'), surdur);
 dugme($('btnCikis'), geri); dugme($('btnKal'), geri); dugme($('btnCik'), cik); dugme($('btnMolaCik'), cik);
 dugme($('btnTam'), function () { if (document.fullscreenElement) document.exitFullscreen(); else kok.requestFullscreen(); });

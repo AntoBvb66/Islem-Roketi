@@ -166,8 +166,9 @@ html:not(.yatay) .hud .cip { padding: 0 .5rem; font-size: 1.4rem; } html:not(.ya
 .yatay #ipucu { left: 10rem; bottom: 9.2rem; }
 
 /* ----- Garaj ve gezegenler ----- */
-.ustCubuk { position: absolute; left: .7rem; top: .6rem; display: flex; align-items: center; }
-.ustCubuk .yuvarlak { margin-left: 0; }
+.ustCubuk { position: absolute; z-index: 2; /* yatayda sayfa başlığının kutusu düğmeyi örtmesin */ left: .7rem; top: .6rem; display: flex; align-items: center; }
+.ustCubuk .yuvarlak { margin-left: 0; position: relative; }
+.ustCubuk .yuvarlak::after { content: ''; position: absolute; left: -.7rem; top: -.6rem; right: -.35rem; bottom: -.45rem; } /* parmak dairenin kenarına gelse de basılsın */
 .ustCubuk .cip { margin-left: .5rem; }
 .sayfaAdi { position: absolute; left: 0; right: 0; top: 4.3rem; font-size: 2.5rem; }
 #yerGaraj { position: absolute; left: 0; right: 0; top: 7.2rem; bottom: 21.1rem; }
@@ -1655,6 +1656,7 @@ function koseYaz() { // sağ üst düğmeler: oynarken mola ve ev (dik ekranda s
   $('btnMola').hidden = $('btnEv').hidden = ekran !== 'oyun' || molada; $('btnMuzik').hidden = ekran === 'oyun' && !molada;
   $('btnCikis').hidden = !(KAPANIR && ekran === 'ana'); $('btnMolaCik').hidden = !KAPANIR;
   $('btnTam').hidden = APK || PC || !kok.requestFullscreen || ekran === 'oyun';
+  gecmisUydur();
 }
 function domCiz() {
   yildizYaz();
@@ -2015,6 +2017,23 @@ function geri() { // Android geri tuşu ve Esc; true: oyunun içinde karşıland
   return false;
 }
 window.geriTusu = geri;
+// ----- Tarayıcının geri tuşu (sitede): siteden çıkmak yerine oyunda bir adım geri gider -----
+// Ana sayfa 0. adım; her ekran tarayıcı geçmişinde kendi derinliği kadar adım tutar. Uygulamada geri tuşunu MainActivity iletir.
+var gecmisD = 0, gecmisBekle = false;
+function derinlik() { return ekran === 'ana' ? 0 : ekran === 'oyun' ? (molada ? 1 : 2) : ekran === 'okuma' ? (oyun ? 3 : 2) : 1; }
+function gecmisUydur() {
+  if (APK || gecmisBekle || !window.history || !history.pushState) return;
+  var d = derinlik();
+  try {
+    while (gecmisD < d) { history.pushState({ roket: gecmisD + 1 }, ''); gecmisD++; }
+    if (gecmisD > d) { gecmisBekle = true; history.go(d - gecmisD); } // düğmeyle dönüldü: fazla adımlar geri alınır
+  } catch (e) { gecmisBekle = false; }
+}
+window.addEventListener('popstate', function (e) {
+  var bizden = gecmisBekle, o; gecmisD = (e.state && e.state.roket) || 0; gecmisBekle = true;
+  while (!bizden && (o = derinlik()) > gecmisD) { if (molada) ekranAc('ana'); else geri(); if (derinlik() >= o) break; } // oyun → mola → ana sayfa
+  gecmisBekle = false; gecmisUydur();
+});
 window.uygulama = function (onde) { if (onde) Ses.uyandir(); else { duraklat(); Ses.sustur(); } };
 document.addEventListener('visibilitychange', function () { window.uygulama(!document.hidden); });
 
@@ -2220,6 +2239,7 @@ $('btnMuzik').addEventListener('click', function () { // ses kapalıyken nota d�
 });
 
 // ----- Başlangıç -----
+try { gecmisD = (history.state && history.state.roket) || 0; } catch (e) {} // sayfa oyunun ortasında yenilendiyse
 kayitOku(); Ses.ayarla(kayit.ses); ekranAc('ana'); olcek(); requestAnimationFrame(kare);
 if (APK) Ses.uyandir(); // müzik açılışta başlar; tarayıcıda ilk dokunuşta
 // Yazı tipi yüklenince sayı resimleri yeniden çizilir
